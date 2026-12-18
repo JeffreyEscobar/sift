@@ -54,7 +54,18 @@ Hybrid is *worse* than BM25 alone here. SciFact claims share exact biomedical te
 
 On the bundled product-docs sample the picture flips. Queries there are paraphrased ("How do I move a project to another geography?" for a page about data residency), and dense recall@10 is 0.958 against BM25's 0.875.
 
-Neural embedder and cross-encoder numbers come from the [benchmark workflow](.github/workflows/benchmark.yml), run on GitHub's CPUs. Saved tables live in [`docs/results/`](docs/results).
+Same 300 claims with a real embedding model (`BAAI/bge-small-en-v1.5`) and a cross-encoder reranker, run on a GitHub Actions CPU runner by the [benchmark workflow](.github/workflows/benchmark.yml):
+
+| system | hit@1 | MRR@10 | nDCG@10 | recall@10 | nDCG@10 95% CI | p vs BM25 | p50 ms |
+|---|---|---|---|---|---|---|---|
+| BM25 | 0.533 | 0.632 | 0.666 | 0.790 | [0.620, 0.710] | - | 19 |
+| dense (bge-small) | 0.620 | 0.692 | **0.719** | 0.830 | [0.675, 0.763] | 0.003 | 39 |
+| hybrid (BM25 + bge-small) | 0.583 | 0.677 | 0.713 | 0.842 | [0.670, 0.753] | <0.001 | 79 |
+| hybrid + cross-encoder | 0.607 | 0.690 | 0.718 | **0.845** | [0.675, 0.759] | 0.001 | 1,544 |
+
+With a good dense model, every stack beats BM25 by a margin the significance test trusts. The fused and reranked stacks don't beat dense alone on nDCG, though: hybrid gains recall@10 and loses a little at the top of the list. The cross-encoder wins some of that back, but it was trained on MS MARCO web queries, not scientific claims, and on a CPU it costs 1.5 seconds per query. For this corpus I'd ship dense alone, or hybrid if recall@10 feeds a reranker that knows the domain.
+
+Full tables are in [`docs/results/`](docs/results).
 
 ## Layout
 
