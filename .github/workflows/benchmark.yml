@@ -1,0 +1,32 @@
+name: Retrieval benchmark (SciFact, neural)
+
+# Downloads SciFact plus two small Hugging Face models and runs the full
+# comparison on CPU. Manual trigger because it takes ~15 minutes.
+on:
+  workflow_dispatch:
+
+jobs:
+  scifact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[neural]"
+      - name: Offline embedder baseline
+        run: sift eval --dataset scifact --out docs/results/scifact-offline.md
+      - name: Neural embedder + cross-encoder reranker
+        run: >
+          sift eval --dataset scifact --embedder neural --reranker cross-encoder
+          --out docs/results/scifact-neural.md
+      - name: Publish
+        run: cat docs/results/scifact-offline.md docs/results/scifact-neural.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scifact-results
+          path: docs/results/

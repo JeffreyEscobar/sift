@@ -1,0 +1,24 @@
+{"id": "q01", "query": "What happens if I send too many requests?", "relevant": ["d01"]}
+{"id": "q02", "query": "How long do I have to wait after a 429 error?", "relevant": ["d01"]}
+{"id": "q03", "query": "Where do I generate credentials for the API?", "relevant": ["d02"]}
+{"id": "q04", "query": "How often must production keys be replaced?", "relevant": ["d03"]}
+{"id": "q05", "query": "Can I swap credentials without taking my service down?", "relevant": ["d03"]}
+{"id": "q06", "query": "Will my European customers' data ever be copied to the US?", "relevant": ["d04"]}
+{"id": "q07", "query": "How do I move a project to another geography?", "relevant": ["d04"]}
+{"id": "q08", "query": "How far back can I roll my database to undo a bad migration?", "relevant": ["d05"]}
+{"id": "q09", "query": "Does restoring overwrite the running database?", "relevant": ["d05"]}
+{"id": "q10", "query": "What compensation do we get when the platform is down?", "relevant": ["d06"]}
+{"id": "q11", "query": "Is planned maintenance counted against uptime?", "relevant": ["d06"]}
+{"id": "q12", "query": "What happens if we don't pay the bill?", "relevant": ["d07"]}
+{"id": "q13", "query": "Is there a discount for committing for a year?", "relevant": ["d07"]}
+{"id": "q14", "query": "How can I make old files cheaper to keep automatically?", "relevant": ["d08"]}
+{"id": "q15", "query": "How long are application logs kept and can I ship them elsewhere?", "relevant": ["d09"]}
+{"id": "q16", "query": "How long is metric history available?", "relevant": ["d09"]}
+{"id": "q17", "query": "Why does my service take a while to answer the first request after idling?", "relevant": ["d10"]}
+{"id": "q18", "query": "How quickly are extra instances added under load?", "relevant": ["d10"]}
+{"id": "q19", "query": "When will we get a root cause analysis after a major outage?", "relevant": ["d11"]}
+{"id": "q20", "query": "Can we control our own encryption keys and destroy data by revoking them?", "relevant": ["d12"]}
+{"id": "q21", "query": "How fast does support respond for a critical issue on the top tier?", "relevant": ["d13"]}
+{"id": "q22", "query": "I deleted a project by accident, can I get it back?", "relevant": ["d14"]}
+{"id": "q23", "query": "Which security controls protect stored data and keys?", "relevant": ["d12", "d03", "d02"]}
+{"id": "q24", "query": "What are the retention periods for backups, logs and deleted projects?", "relevant": ["d05", "d09", "d14"]}
