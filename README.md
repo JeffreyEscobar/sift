@@ -17,7 +17,7 @@ documents -> sentence-aware chunks (120 words, 1-sentence overlap)
 ```bash
 git clone https://github.com/JeffreyEscobar/sift.git && cd sift
 make install        # venv + package
-make test           # 14 tests, a few seconds, no API key
+make test           # 15 tests, a few seconds, no API key
 make eval           # retrieval eval on the bundled sample
 make eval-scifact   # same on SciFact (5,183 abstracts, 300 claims); downloads an 8 MB corpus once
 ```
